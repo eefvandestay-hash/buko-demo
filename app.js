@@ -201,13 +201,13 @@
   /* ---------- startmenu ---------- */
   function wissen() {
     try {
-      Object.keys(localStorage).filter(function (k) { return k.indexOf('buko.field.') === 0; }).forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(localStorage).filter(function (k) { return k.indexOf('buko.field.') === 0 || k.indexOf('buko.plate.') === 0 || k.indexOf('buko.inspect.') === 0; }).forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) {}
   }
   function bouwMenu() {
     var lijst = document.getElementById('alle');
     if (lijst.childElementCount) return;
-    var groepen = { telefoon: 'Telefoon', tablet: 'Tablet' };
+    var groepen = { telefoon: 'Telefoon', tablet: 'Tablet', plate: 'PLATE \u00b7 kentekenregistratie', inspect: 'INSPECT \u00b7 meldingen en inspecties' };
     Object.keys(groepen).forEach(function (g) {
       var namen = Object.keys(SCREENS).filter(function (n) { return (SCREENS[n].page || 'telefoon') === g; });
       namen.sort(function (a, b) { return SCREENS[a].title.localeCompare(SCREENS[b].title, 'nl', { numeric: true }); });
