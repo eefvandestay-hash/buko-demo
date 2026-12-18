@@ -233,7 +233,14 @@
     setTimeout(function () { s.textContent = ''; }, 4000);
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-start]'), function (b) {
-    b.addEventListener('click', function () { ga(b.getAttribute('data-start')); });
+    b.addEventListener('click', function () {
+      var n = b.getAttribute('data-start');
+      if (b.hasAttribute('data-auto')) {
+        var suf = window.innerWidth < 600 ? 'Tel' : (window.innerHeight > window.innerWidth ? 'P' : '');
+        if (SCREENS[n + suf]) n = n + suf;
+      }
+      ga(n);
+    });
   });
   var vol = document.getElementById('volscherm');
   if (vol) vol.addEventListener('click', function () {
